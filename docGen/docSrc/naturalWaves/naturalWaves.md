@@ -136,11 +136,12 @@ Because they're not shaped exactly like a sine wave.
 For instance, a square wave isn't a sine wave.
 It's more like a buzzing sound.
 
-In the early 1800s, a French mathematician named Fourier figured out that any wave shape can be described as a bunch of sine and cosine waves at higher frequencies, where the frequencies are multiples of the fundamental.  For instance, the square wave above can be described with this infinite series:
+In the early 1800s, a French mathematician named Fourier figured out that any wave shape can be described as a bunch of sine and cosine waves at higher frequencies, added together, where the frequencies are integer multiples of the fundamental, that is, 2x, 3x, 17x, etc.  For instance, the square wave above can be described with this infinite series:
 
 square wave = ${\sin \  {t}}+{\sin \ {3 t}\over 3}+{\sin \ {5 t}\over 5}+{\sin \ {7 t}\over 7}  ... \infty$
 
 so the ...∞ means, you keep on adding terms like ${\sin \ {35 t}\over 35}$ for odd numbers, all the way to infinity.
+Don't worry about the infinity; they get smaller as you go (note the bottom of each fraction), so at some point, you just blow off the ones at the end.
 <sta></sta>
 <img src=Natural_Waves,freq_1.png class=leftSide  style='' >
 Here are the first three: frequency 1,
@@ -178,7 +179,7 @@ The waviness comes in when it moves around.
 
 As with other waves, you need the sine and the cosine to make it work.
 Unlike other waves, the sine and cosine aren't different things, like the speed and acceleration.
-Mathematically, the best way to represent them is with [[complex numbers]].
+Mathematically, the best way to represent them is with [complex numbers](/doc/complex/complex.html).
 You know, a + b _i_.
 Then, the sine can be the imaginary part, and the cosine can be the real part.
 Or, vice versa.  As a function of time t, here's a wave function:
@@ -192,4 +193,5 @@ The higher the ω, the faster the beats come, and the faster the electron travel
 ## More Info
 
 Here's a writeup about
-[Quantum Mechanics]
+<a href="/doc/quantumMechanics/quantumMechanics.html">Quantum Mechanics</a>.
+If you're not good at complex nuumbers, calculus and linear algebra, it might be too much.

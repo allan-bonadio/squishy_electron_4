@@ -32,7 +32,7 @@ window.onload = () => {
 # Getting Started
 
 Squishy Electron simulates an electron, in its microscopic behavior.
-To begin integration, click on the Start button in the lower left corner of the Electron Wave box.
+To begin, click on the Start button in the lower left corner of the Electron Wave box.
 
 <img src=overallApp.png />
 
