@@ -25,6 +25,9 @@ class App extends React.Component {
 
 		App.me = this;
 
+		// see font sizer, below
+		document.body.style.fontSize = localStorage.fontSize ?? '16px';
+
 		this.state = {
 			// somehow if we set these, we get strange sizing problems with the scroll bar.  ?? fixing i think
 			// the canvas needs the literal width (in px) for its width attr.
@@ -38,6 +41,9 @@ class App extends React.Component {
 
 			// non-null when dialog is showing
 			//dialogContent: null,
+
+			docTopic: null,
+			docTitle: null,
 		};
 		if (traceState)
 			console.log(`init App state to:`, this.state);
@@ -58,7 +64,7 @@ class App extends React.Component {
 		return document.body.clientWidth;
 	}
 
-	// respond properly whenever width changed (usually user & sizebox).  Cuz canvas
+	// respond properly whenever width changed (usually user & sizebox).  Cuz canvas & DocReader
 	// needs to resize itself.  Don't bother passing it in; we'll do the right thing.
 	widthDidChange = () => {
 		this.setState({bodyWidth: document.body.clientWidth});  // triggers rerenders & resizes
@@ -67,6 +73,10 @@ class App extends React.Component {
 
 		// the doc reader tries to track the window size
 		// not anymore.  these function(s) are commented out. DocReader.setDimensions(this.bodyWidth);
+	}
+
+	setDocTopic = (docTopic, docTitle) => {
+		this.setState({docTopic, docTitle});
 	}
 
 	// once at startup, shortly after first render
@@ -93,42 +103,27 @@ class App extends React.Component {
 
 		});
 
-		// see font sizer, below
-		document.body.style.fontSize = localStorage.fontSize ?? '16px';
-
-		// meanwhile, sometimes the first render starts before the vertical scrollbar kicks in,
-		// cuz there's nothing in the page yet.  This confuses everybody, but give it a kick.
-		// NO somehow if I don't init clientWidth in constructor, this catches and fixes it
-		//if (this.state.clientWidth != this.bodyWidth) {
-		//	if (traceResize)
-		//  console.log(`🍦 ‼️mounting resize cuz scrollbar: ${this.state.clientWidth} --> ${this.bodyWidth} `);
-		//	this.setState({clientWidth: this.bodyWidth});
-		//	//debugger;
-		//}
-
-		// parse URL args
+		// parse URL args - only during app startup
 		let locArgs = {};
-		if (location.search) {
+		if (location.search) {	// eslint-disable-line no-restricted-globals
 			let arArgs = location.search.substr(1).split('&');	// eslint-disable-line no-restricted-globals
 			arArgs.forEach(pair =>{
 				let [key, val] = pair.split('=');
 				locArgs[key] = val ?? true;
 			});
 
-			// if they got the URL with ?anything on the end, open the doc reader
+			// if they got the URL with ?anything on the end, that's
+			// an arg.  If it's a topic, should be a frag,
+			// otherwise it'll reload the page when it changes.
 			for (let topic in locArgs) {
 				// except for this
-				if ('3D' == topic || '3d' == topic)
+				if ('3D' == topic || '3d' == topic) {
+					// if they are turning on and off 3d, that's a page reload
 					window.enable3D = true;
-				else
-					setTimeout(() => DocReader.openWithUri(topic), 500);
-				break;
+				}
 			}
-			// if (locArgs.gettingStarted) {
-			// 	setTimeout(() => DocReader.openWithUri('gettingStarted', 'Getting Started'), 500);
-			// 	break;
-			// }
 		}
+
 	}
 
 	/* ************************************************ Font Sizer */
@@ -164,6 +159,15 @@ class App extends React.Component {
 
 	render() {
 		const s = this.state;
+		if (traceState)
+			dblog(`render App, state:`, s);
+
+		// problem with DocReader: sometimes it reopens the whole app!
+		// if (window !== top) {
+		// 	window.close();  // i don't think this works
+		// 	return '';
+		// }
+		// all that does is present a black, empty doc reader
 
 		// until things start up.  Must always have a className SquishPanel for tooOldTerminate()
 		let sqPanel;
@@ -187,9 +191,11 @@ class App extends React.Component {
 		}
 
 		return (
-			<main className="App" ref={el => this.appEl = el}>
+			<main className="App" ref={el => this.appEl = el} >
 				<div className="App-header">
-					<DocMenu bodyWidth={document.body.clientWidth} />
+					<DocMenu bodyWidth={document.body.clientWidth}
+							docTopic={this.state.docTopic} docTitle={this.state.docTitle}
+							setDocTopic={this.setDocTopic} />
 					&nbsp; &nbsp;
 					<div className='sqTitle' >Squishy Electron</div>
 					<img className='splatImage' src='/images/splat.png'
@@ -199,7 +205,8 @@ class App extends React.Component {
 						<br/>can get your hands around</div>
 					<div className='floatEnder' />
 				</div>
-				<DocReader  bodyWidth={document.body.clientWidth} />
+				<DocReader  bodyWidth={document.body.clientWidth}
+						docTopic={this.state.docTopic} docTitle={this.state.docTitle} />
 
 				{sqPanel}
 

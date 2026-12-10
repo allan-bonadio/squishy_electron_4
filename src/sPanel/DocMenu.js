@@ -17,71 +17,51 @@ import './DocReader.scss';
 //let traceReader = false;
 
 const propTypes = {
-	// for first couple of renders, space and idunno are null
-	//docUri: PropTypes.string,
+	docTopic: PropTypes.string,
+	docTitle: PropTypes.string,
+	setDocTopic: PropTypes.func,
 }
 
 function DocMenu(props) {
-	//cfpt(DocMenu, props);
+	cfpt(propTypes, props);
 
-	// want to fit inside the window, whatever its size
 	const handleSelect =
 	(ev) => {
+		//debugger;
 		let target = ev.target;
 		let topic = target.value;
-		if ('doc' == topic)
+		if (!topic || 'doc' == topic) {
+			DocReader.close();
 			return;
-		let title = target.textContent;
+		}
 
-		DocReader.openWithUri(topic, title);
-		target.value = 'docs';  // otherwise setting sticks
+		// find the actual <option selected; need its legend
+		let title = '';
+		for (let t = 1; t < target.length; t++) {
+			let optionEl = target[t];
+			if (topic == optionEl.value) {
+				title = optionEl.textContent;
+				break;
+			}
+		}
+		if (!title) {
+			// not in the menu, therefore illegal
+			DocReader.close();
+			return;
+		}
+
+		props.setDocTopic(topic, title);
 	}
 
 	return (
 		<select id='DocMenu' name='DocMenu' onChange={handleSelect} value='docs'>
-			<option value='docs' disabled >&nbsp; docs</option>
+			<option value='docs' disabled >&nbsp; how</option>
 			<option value='gettingStarted'>Getting Started</option>
 			<option value='naturalWaves'>Natural Waves</option>
 			<option value='digitalWaves'>Digital Waves</option>
-			<option value='intro'>inspiration</option>
+			<option value='inspiration'>Inspiration</option>
 		</select>
 	);
 }
-
-// 	const checked=true
-// 	const checkedChange=()=>{}
-//
-//
-// 	// 'asChild' is required otherwise you get nested buttons
-// 	return (
-// 		<DropdownMenu.Root>
-// 			<DropdownMenu.Trigger className='docsTrigger'>
-// 				docs
-// 			</DropdownMenu.Trigger>
-//
-// 			<DropdownMenu.Content className="docsContent" sideOffset={5}>
-// 				<DropdownMenu.Item className="gettingStartedItem">
-// 					Getting Started
-// 				</DropdownMenu.Item>
-// 				<DropdownMenu.Item className="naturalWavesItem">
-// 					Natural Waves
-// 				</DropdownMenu.Item>
-// 				<DropdownMenu.Item className="digitalWavesItem" disabled>
-// 					Digital Waves
-// 				</DropdownMenu.Item>
-// 			</DropdownMenu.Content>
-// 		</DropdownMenu.Root>
-// 	);
-
-			// <button className="IconButton" aria-label="Customise options">
-			// 	docs
-			// </button>
-
-
-
-
-
-
-
 
 export default DocMenu;
