@@ -383,8 +383,8 @@ dialog#CommonDialog {
 // add this to the upper right of dialogs.
 .x_close_box {
 	position: absolute;
-	top: 0;
-	right: 0;
+	top: .64em;
+	right: .64em;
 	color: #777;  // works for black or white bgs
 	font-size: 2em;
 	padding: 0;
