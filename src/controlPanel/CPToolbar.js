@@ -3,7 +3,7 @@
 ** Copyright (C) 2021-2026 Tactile Interactive, all rights reserved
 */
 
-import React, {useContext} from 'react';
+import React, {useContext, useState} from 'react';
 import PropTypes from 'prop-types';
 import eSpace from '../engine/eSpace.js';
 import qeConsts from '../engine/qeConsts.js';
@@ -26,20 +26,37 @@ const SLOWER_NUDGE = 0.99;
 
 /* ************************************************* resolution dlg buttons */
 
-// called when human clicks on res box
-// it displays the resolution, so it's natural for someone to click on it
-const resolutionHandler = (ev) => {
-	//setShowingTab('space');
-	ResolutionDialog.openResolutionDialog();
-}
+const rcPropTypes = {
+	N: PropTypes.number.isRequired,
+};
 
-// the actual button they click.  The number doesn't change within a reset
-const renderResolutionControl = (N) => <div className='toolbarWidget'>
-	<button className='dark toolbarWidget resolutionBox'
-					onClick={resolutionHandler} >
-		resolution {N}
-	</button>
-</div>;
+function ResolutionControl(props) {
+	cfpt(rcPropTypes, props);
+
+	// this is state so it gets updated on the screen upon OK
+	let [N, setN] = useState()
+
+	// called when human clicks OK on Res dlg
+	const updateButtonUpdater = (N) => setN(N);
+
+	// called when human clicks on res box
+	// it displays the resolution, so it's natural for someone to click on it
+	const resolutionHandler = (ev) => {
+		//setShowingTab('space');
+		ResolutionDialog.openResolutionDialog(updateButtonUpdater);
+	}
+
+
+	// the actual button they click.  The number doesn't change within a reset
+	const render = (N) => {
+	<div className='toolbarWidget'>
+		<button className='dark toolbarWidget resolutionBox'
+						onClick={resolutionHandler} >
+			resolution {N}
+		</button>
+	</div>
+	};
+}
 
 
 /* ************************************************* speed buttons */
@@ -192,7 +209,7 @@ function CPToolbar(props) {
 
 		{renderSpeedControl()}
 		<span className='toolSpacer' style={{width: '.3em'}}></span>
-		{renderResolutionControl(props.N)}
+		<ResolutionControl N={props.N} />
 		<span className='toolSpacer' style={{width: '.3em'}}></span>
 
 		<div className='toolbarWidget resetButton wave'>

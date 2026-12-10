@@ -71,7 +71,7 @@ export default class ResolutionDialog extends React.Component {
 
 
 	// puts up the resolution dialog, starting with the values from the state
-	static openResolutionDialog() {
+	static openResolutionDialog(updateButtonUpdater) {
 		// pass our state upward to load into the dialog
 		ResolutionDialog.openResDialog(
 			// OK callback
@@ -83,6 +83,7 @@ export default class ResolutionDialog extends React.Component {
 				storeAGroup('spaceParams',  {N, continuum, dimLength});
 
 				location = location;   // reload page
+				updateButtonUpdater(N);
 			},  // end of OK callback
 
 			// cancel callback
