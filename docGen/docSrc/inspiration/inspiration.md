@@ -63,6 +63,10 @@ This illustrates [Heisenberg's uncertainty principle](https://en.wikipedia.org/w
 
 $$\sigma_x \sigma_p ≥ ½ ℏ$$
 
+or, maybe you're more familiar with this form:
+
+$$\delta_x \delta_p ≥ ½ ℏ$$
+
 ![Three wave packets, showing the influence the width has on the momentum.](waveSizes.png)
 That is, the fuzz (uncertainty) of the location, $\sigma_x$ , has an inverse relationship
 with the uncertainty of the momentum, $\sigma_p$ , and therefore, speed.
@@ -80,9 +84,10 @@ If one is big, the other has to be small, and vice versa.
 	(We auto-range, so it might not look thinner.)
 	</ul>
 
+Remember, this is the UNCERTAINTY of the location, not the location itself.  The wave packet is a superposition (mix) of all the possible locations where it could be.
+
 If you look up Paris with an online map, it might give you just one point, somewhere in the middle of the city.
 Actually, Paris is pretty large, many kilometers from west to east and north to south.
-This is kindof similar.
 You can cut out a square kilometer near that point, and that's Paris, but not all of Paris.
 Unlike Paris, the wave packet fades away at the edges instead of stopping at the city limits.
 
@@ -95,8 +100,9 @@ very narrow wave packet, it must also have a more uncertain speed -
 it must be a superposition of many different speeds.
 It instantly starts spreading out because different parts of the
 electron are going at different speeds, including backwards.
-(This is a wrap-around universe, so the leading edge of the wave starts interfering
-with the trailing edge, leading to the ripples you see.)
+(This is a wrap-around universe, so the leading edge of the wave,
+on the right, starts interfering
+with the trailing edge on the left, leading to the ripples you see.)
 
 You can see that the rainbow pattern advances to the right over time;
 this is the [phase velocity](https://en.wikipedia.org/wiki/Phase_velocity).
