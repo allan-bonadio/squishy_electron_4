@@ -43,6 +43,7 @@ EM_JS(int, qeStarted, (int max_dimensions, int n_threads, int sqdevel), {
 
 
 // emscripten calls main() when the whole C++ is all set up.  Tell the JS guys.
+// why is this called twice?  oh maybe when it loads itself in the DocReader?
 int main() {
 	printf(" 🐣 bonjour le monde!\n");
 
