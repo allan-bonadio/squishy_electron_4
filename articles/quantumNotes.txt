@@ -1,3 +1,18 @@
+🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 2026 Dec 14
+
+I need for release:
+### mandatory
+- https://www.fastmail.help/hc/en-us/articles/4627098536207-Why-do-I-need-DKIM
+- set up email squish@tactileint.org  and test extensively.
+- list email in docs or on page
+- site:squish.tactileint.org in google search should bring you to the page
+
+### extras
+- try url inspection tool: https://support.google.com/webmasters/answer/9012289
+- canvas.getContext('2d', { alpha: false }) to tell them there's no transparency (? works on webgl?)
+- "structured data"
+
+
 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 2026 Jun 17
 Finally getting 3d working with raw WebGL.  All sorts of goofy stuff that doesn't work the way Greggmann recommends.  In particular, the 'perspective' transformation seems to just make a mess; when I got rid of it, things started coming together.  Well, I put it back and it sortof works.
 
