@@ -1,22 +1,15 @@
 Squishy Electron
 ================
 
-This project is at beta quality.  (roughly)
-
-[You can see a running version here](https://squish.tactileint.org)
-
+This project is at beta quality.  (roughly)  This is a developer README, if you just want to use it,
+[go to the website](https://squish.tactileint.org) and try the **doc** menu.
 
 Requirements for Running
 ========================
 
-The most important factor is your browser, and what features it supports.  I've given years rather than version numbers; most modern mainstream browsers should support all of these if they are reasonably up to date.  Some older browsers should be able to run it:
-- Chrome dated 2017 or later
-- Firefox dated 2017 or later
-- Safari (MacOS or iOS) dated 2020-21 or later
-- Edge dated 2020-21 or later
-- Android browsers dated 2016-2020, depending on your browser
+A modern browser on a modern machine.  Anything past 2020 should be fine.
 
-Should be.  I've only tested it on macos and iPhone.  Mostly macos in Chrome.  I know.  When people complain, I'll start testing it in the other situations.
+I've only tested it only on macos and iPhone.  Mostly macos in Chrome.  I know.  When people complain, I'll start testing it in the other situations.
 
 Versions
 ========
@@ -34,19 +27,19 @@ Unit tests (not enough) are with the code files with .spec.cpp or .test.js suffi
   -  App.* - top level JS
   -  controlPanel - all the stuff south of the main wave display
   -  engine - JS interface to the C++
-  -  gl - WebGL code, called by WaveView
-  -  sPanel - main SquishPanel code, encloses controlPanel and WaveView
+  -  gl - WebGL code, called by WaveView and WaveVista
+  -  sPanel - main SquishPanel code, encloses controlPanel and WaveView and WaveVista
   -  utils - misc non-html functions
   -  volts - code to deal with the Voltage line and associated stuff
   -  widgets - misc React components used in multiple places
 
-- public - misc files that the web app needs to be served, like index.html
+- public - the running files that the web app needs to be served, like index.html
   These files will  be copied into the runnable site; symlink targets duplicated.
   -  fonts/ - math fonts for docs
   -  index.html, manifest.json, robots.txt - the usual
   -  images/ - pngs etc used in app (many more embedded with src)
   -  logos/ - svgs and pngs that are logos, incl favicon
-  -  qEng/ - symlinks to the quantum engine compiled objects
+  -  qEng/ - symlinks to the quantumEngine C++ compiled objects
 
 - LICENSE, node_modules/, package-lock.json, package.json - the usual
 - Makefile - mostly runs stuff in quantumEngine
@@ -83,8 +76,8 @@ For testing the C++, you need to install CppUTest, and put this also in your pro
 `export CPPUTEST_HOME=/opt/dvl/cpputest/cpputest-3.8`
 
 Usually the file ~/.profile works; if you already have another file with
-a name like ~/.\*profile\*, that would probably be better.  Otherwise,
-create .profile .
+a name that includes the word 'profile', that might be better.  Otherwise,
+create .profile in your home directory (usually /home/yourusername or on mac, Users/yourusername) .
 
 If you're using BASH, you might also like to put this in your ~/.bashrc
 file, or if you have an existing ~/.*rc file for your shell:
@@ -102,9 +95,7 @@ On top of that, the
 [Emscripten](https://emscripten.org)
 package compiles and links C++ to make
 `.wasm` and other object files.  So, if you want to build the C++ part, you have
-to install it.
-
-
+to install Emscripten.
 
 Export qEMSCRIPTEN to point to the directory in one of your login files like .profile :
 
@@ -174,8 +165,6 @@ emsdk uninstall python-3.9.2-1-64bit
 
 get the installed version numbers:
 `./emsdk list`
-
-----------------------
 
 ### dev building
 
