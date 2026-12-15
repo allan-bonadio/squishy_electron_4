@@ -66,3 +66,10 @@ Integration means solving Schrodinger's Equation for each time step,
 to see how the electron wave changes over time.
 This might be limited by how fast your machine is.
 <img src=setIntegration2.png />
+
+
+## Feedback
+
+We'd love to hear from you.  Just drop us an email!
+<kbd>s</kbd><kbd>q</kbd><kbd>u</kbd><kbd>i</kbd><kbd>s</kbd><kbd>h</kbd><kbd>@</kbd><kbd>t</kbd><kbd>a</kbd><kbd>c</kbd><kbd>t</kbd><kbd>i</kbd><tt>l</tt><kbd>e</kbd><tt>i</tt><kbd>n</kbd><tt>t</tt><kbd>.</kbd><kbd>o</kbd><tt>r</tt><kbd>g</kbd>
+
