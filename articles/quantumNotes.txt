@@ -4,7 +4,7 @@ I need for release:
 ### mandatory
 - https://www.fastmail.help/hc/en-us/articles/4627098536207-Why-do-I-need-DKIM
 - set up email squish@tactileint.org  and test extensively.
-- list email in docs or on page
+√ - list email in docs or on page
 - site:squish.tactileint.org in google search should bring you to the page
 
 ### extras
@@ -172,7 +172,7 @@ serving Squish:
 
 
 
-🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣  Release Testing List 2023 Feb 7
+🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣 🫣  manual Release Testing List 2023 Feb 7
 
 prep:
 - delete all localStorage
